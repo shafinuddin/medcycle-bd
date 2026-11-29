@@ -281,7 +281,24 @@ html, body, .stApp, .stApp p, .stApp div, .stApp span, .stApp label, button, inp
 
 /* Hide Streamlit chrome for clean screenshots */
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] {{ display: none !important; }}
-header[data-testid="stHeader"] {{ background: transparent; height: 0; }}
+/* Keep Streamlit's header available so the sidebar can be reopened after collapse.
+   The collapse/expand control lives in this header area. */
+header[data-testid="stHeader"] {{
+  background: transparent;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  visibility: visible !important;
+}}
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapseButton"] {{
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}}
+[data-testid="stSidebarHeader"] {{
+  min-height: 3rem !important;
+}}
 
 .block-container, [data-testid="stMainBlockContainer"] {{
   padding-top: 1.3rem !important; padding-bottom: 2rem !important;
